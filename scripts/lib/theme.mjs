@@ -1,6 +1,10 @@
 // Design tokens. A palette = a neutral set (backgrounds, text, borders) + three layer
 // accents (backend / web / mobile). Every generated asset reads from `themes`.
 const NEUTRALS = {
+  plum: {
+    dark: { bg: '#28212B', surface: '#302733', surface2: '#403443', border: '#625B63', text: '#F8F5EF', muted: '#E6DFE8', highlight: '#FFFFFF' },
+    light: { bg: '#F8F5EF', surface: '#FFFFFF', surface2: '#E6DFE8', border: '#D8CFD8', text: '#28212B', muted: '#625B63', highlight: '#28212B' },
+  },
   graphite: {
     dark: { bg: '#0B0C0F', surface: '#121418', surface2: '#191C21', border: '#2A2E35', text: '#F4F4F5', muted: '#A1A1AA', highlight: '#FAFAFA' },
     light: { bg: '#FAFAF9', surface: '#FFFFFF', surface2: '#F4F4F5', border: '#D4D4D8', text: '#18181B', muted: '#52525B', highlight: '#18181B' },
@@ -12,6 +16,7 @@ const NEUTRALS = {
 };
 
 const ACCENTS = {
+  brandCoral: { dark: '#F18B8E', light: '#B94448' },
   sky: { dark: '#38BDF8', light: '#0284C7' },
   amber: { dark: '#F5A524', light: '#B45309' },
   coral: { dark: '#FF7A59', light: '#C2410C' },
@@ -20,6 +25,7 @@ const ACCENTS = {
 };
 
 export const PALETTES = {
+  personal: { label: 'Plum & Coral', neutrals: 'plum', backend: 'brandCoral' },
   original: {
     label: 'Sky on navy (original spec)',
     neutrals: 'navy',
@@ -35,7 +41,7 @@ export const PALETTES = {
   amberNavy: { label: 'Amber on navy', neutrals: 'navy', backend: 'amber' },
 };
 
-export const PALETTE = process.env.PALETTE || 'original';
+export const PALETTE = process.env.PALETTE || 'personal';
 
 const hex = (c) => [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16));
 const mix = (a, b, k) =>
@@ -55,8 +61,8 @@ function build(name, mode) {
     name: mode,
     ...n,
     backend,
-    web: ACCENTS.violet[mode],
-    mobile: ACCENTS.green[mode],
+    web: name === 'personal' ? (mode === 'dark' ? '#D5B8D8' : '#765479') : ACCENTS.violet[mode],
+    mobile: name === 'personal' ? (mode === 'dark' ? '#F4C2A8' : '#96543A') : ACCENTS.green[mode],
     heat,
     // Background-pattern icon opacity tiers (spec: 10–16% and 18–24%); dark ink on light reads stronger.
     tiers: mode === 'dark' ? [0.12, 0.2] : [0.09, 0.15],
